@@ -1,22 +1,38 @@
-print("Hello User")
-print("I'm your vertual calculator.")
+def add(a, b):
+    return a + b
 
-def sum(a,b):
-    return a+b
+def subtract(a, b):
+    return a - b
 
-def sub(a,b):
-    return a-b
+def multiply(a, b):
+    return a * b
 
-def div(a,b):
-    return a/b
+def divide(a, b):
+    if b == 0:
+        raise ZeroDivisionError("Division by zero is not allowed.")
+    return a / b
 
-def mul(a,b):
-    return a*b
 
-a = int(input("Enter number 1 : "))
-b = int(input("Enter number 2 : "))
+def main():
+    print("===================================")
+    print("      Welcome to Virtual Calculator")
+    print("===================================")
 
-print(sum(a,b))
-print(sub(a,b))
-print(div(a,b))
-print(mul(a,b))
+    try:
+        num1 = int(input("Enter Number 1: "))
+        num2 = int(input("Enter Number 2: "))
+
+        print("\n========= Results =========")
+        print(f"Addition       : {add(num1, num2)}")
+        print(f"Subtraction    : {subtract(num1, num2)}")
+        print(f"Multiplication : {multiply(num1, num2)}")
+        print(f"Division       : {divide(num1, num2)}")
+
+    except ValueError:
+        print("Please enter valid integers.")
+    except ZeroDivisionError as e:
+        print(e)
+
+
+if __name__ == "__main__":
+    main()
