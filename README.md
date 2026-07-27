@@ -1,146 +1,114 @@
-# Calculaor
-
 # 🧮 Virtual Calculator
 
-A simple command-line calculator built with Python that performs basic arithmetic operations. This project also includes unit tests using Python's `unittest` framework.
+## About the Project
 
-## 📌 Features
+This is a simple calculator application developed in Python. It provides a graphical user interface (GUI) where users can perform basic arithmetic operations such as addition, subtraction, multiplication, and division.
 
-- ➕ Addition
-- ➖ Subtraction
-- ✖️ Multiplication
-- ➗ Division
-- ✅ Input validation
-- ✅ Division by zero handling
-- ✅ Unit testing using `unittest`
+The project is created to practice Python programming, GUI development using CustomTkinter, and unit testing.
 
 ---
 
-## 📂 Project Structure
+## Features
 
-```text
+- Add two numbers
+- Subtract two numbers
+- Multiply two numbers
+- Divide two numbers
+- Handles division by zero
+- User-friendly interface
+- Displays calculation history
+- Unit testing using Python's `unittest`
+
+---
+
+## Technologies Used
+
+- Python
+- CustomTkinter
+- Tkinter
+- unittest
+- Git & GitHub
+
+---
+
+## Project Structure
+
+```
 Calculator/
 │
-├── calculator.py          # Calculator functions
-├── test_calculator.py     # Unit test cases
-└── README.md
+├── app.py
+├── Calculator.py
+├── README.md
+├── requirements.txt
+│
+├── gui/
+│   ├── __init__.py
+│   └── calculator_gui.py
+│
+└── tests/
+    └── test_calculator.py
 ```
 
 ---
 
-## 🛠️ Technologies Used
-
-- Python 3.x
-- unittest (Built-in Python testing framework)
-- Git
-- GitHub
-
----
-
-## 🚀 Getting Started
+## How to Run the Project
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/<repository-name>.git
+git clone https://github.com/sanketbhadane/Calculator.git
 ```
 
-### 2. Navigate to the project folder
+### 2. Open the project folder
 
 ```bash
-cd <repository-name>
+cd Calculator
 ```
 
-### 3. Run the calculator
+### 3. Install the required package
 
 ```bash
-py calculator.py
+py -m pip install customtkinter
+```
+
+### 4. Run the application
+
+```bash
+py app.py
+```
+
+---
+
+## Run the Tests
+
+```bash
+py -m unittest discover -s tests -v
 ```
 
 or
 
 ```bash
-python calculator.py
+py test_calculator.py
 ```
 
 ---
 
-## 🧪 Run Unit Tests
+## Future Improvements
 
-Run all test cases:
-
-```bash
-py -m unittest test_calculator
-```
-
-or
-
-```bash
-python -m unittest test_calculator
-```
-
-Expected output:
-
-```text
-.......
-----------------------------------------------------------------------
-Ran 7 tests in 0.001s
-
-OK
-```
+- Scientific calculator
+- Dark and Light theme
+- Keyboard support
+- Save calculation history
+- More mathematical operations
 
 ---
 
-## 📋 Test Cases Covered
-
-- Addition
-- Subtraction
-- Multiplication
-- Division
-- Division by Zero
-- Negative Numbers
-- Large Numbers
-
----
-
-## 📷 Sample Output
-
-```text
-===================================
-      Welcome to Virtual Calculator
-===================================
-
-Enter Number 1: 20
-Enter Number 2: 10
-
-========= Results =========
-Addition       : 30
-Subtraction    : 10
-Multiplication : 200
-Division       : 2.0
-===========================
-```
-
----
-
-## 📖 Future Enhancements
-
-- Support decimal numbers
-- Menu-driven calculator
-- Scientific calculator functions
-- GUI using Tkinter
-- Test automation using pytest
-
----
-
-## 👨‍💻 Author
+## Author
 
 **Sanket Bhadane**
 
-GitHub: https://github.com/<your-username>
-
 ---
 
-## 📄 License
+## Thank You
 
-This project is open source and available under the MIT License.
+Thank you for visiting this project. If you like it, feel free to give it a ⭐ on GitHub.
