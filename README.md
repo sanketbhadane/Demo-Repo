@@ -109,6 +109,6 @@ py test_calculator.py
 
 ---
 
-## Thank You
+## Thank You 
 
 Thank you for visiting this project. If you like it, feel free to give it a ⭐ on GitHub.
