@@ -77,7 +77,7 @@ class CalculatorGUI:
 
         mul_btn = ctk.CTkButton(
             button_frame,
-            text="Multiply (×)",
+            text="Multiply (×)", 
             width=150,
             command=self.multiplication
         )
