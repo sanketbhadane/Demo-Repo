@@ -1,7 +1,29 @@
 import customtkinter as ctk
 from tkinter import messagebox
 
-from Calculator import add, subtract, multiply, divide
+from Calculator import (
+    add,
+    subtract,
+    multiply,
+    divide,
+    modulus,
+    power,
+    square,
+    cube,
+    square_root,
+    factorial,
+    percentage,
+    average,
+    maximum,
+    minimum,
+    absolute,
+    logarithm,
+    natural_log,
+    sine,
+    cosine,
+    tangent,
+    random_number
+)
 
 
 class CalculatorGUI:
@@ -13,117 +35,116 @@ class CalculatorGUI:
 
         self.window = ctk.CTk()
         self.window.title("🧮 Virtual Calculator")
-        self.window.geometry("450x650")
+        self.window.geometry("700x750")
         self.window.resizable(False, False)
-
-        # ---------------- Title ----------------
 
         title = ctk.CTkLabel(
             self.window,
             text="🧮 Virtual Calculator",
             font=("Arial", 28, "bold")
         )
-        title.pack(pady=20)
-
-        # ---------------- First Number ----------------
+        title.pack(pady=15)
 
         self.entry1 = ctk.CTkEntry(
             self.window,
-            width=320,
+            width=300,
             height=40,
             placeholder_text="Enter First Number"
         )
-        self.entry1.pack(pady=10)
-
-        # ---------------- Second Number ----------------
+        self.entry1.pack(pady=5)
 
         self.entry2 = ctk.CTkEntry(
             self.window,
-            width=320,
+            width=300,
             height=40,
             placeholder_text="Enter Second Number"
         )
-        self.entry2.pack(pady=10)
-
-        # ---------------- Result ----------------
+        self.entry2.pack(pady=5)
 
         self.result_label = ctk.CTkLabel(
             self.window,
             text="Result : ",
             font=("Arial", 20, "bold")
         )
-        self.result_label.pack(pady=15)
+        self.result_label.pack(pady=10)
 
-        # ---------------- Buttons ----------------
+        # ================= Buttons =================
 
         button_frame = ctk.CTkFrame(self.window)
         button_frame.pack(pady=10)
 
-        add_btn = ctk.CTkButton(
-            button_frame,
-            text="Add (+)",
-            width=150,
-            command=self.addition
-        )
-        add_btn.grid(row=0, column=0, padx=10, pady=10)
+        buttons = [
 
-        sub_btn = ctk.CTkButton(
-            button_frame,
-            text="Subtract (-)",
-            width=150,
-            command=self.subtraction
-        )
-        sub_btn.grid(row=0, column=1, padx=10, pady=10)
+            ("Add", self.addition),
+            ("Subtract", self.subtraction),
+            ("Multiply", self.multiplication),
 
-        mul_btn = ctk.CTkButton(
-            button_frame,
-            text="Multiply (×)", 
-            width=150,
-            command=self.multiplication
-        )
-        mul_btn.grid(row=1, column=0, padx=10, pady=10)
+            ("Divide", self.division),
+            ("Modulus", self.modulus_operation),
+            ("Power", self.power_operation),
 
-        div_btn = ctk.CTkButton(
-            button_frame,
-            text="Divide (÷)",
-            width=150,
-            command=self.division
-        )
-        div_btn.grid(row=1, column=1, padx=10, pady=10)
+            ("Square", self.square_operation),
+            ("Cube", self.cube_operation),
+            ("Square Root", self.square_root_operation),
 
-        clear_btn = ctk.CTkButton(
-            self.window,
-            text="Clear",
-            width=320,
-            fg_color="red",
-            hover_color="darkred",
-            command=self.clear
-        )
-        clear_btn.pack(pady=15)
+            ("Factorial", self.factorial_operation),
+            ("Clear", self.clear)
 
-        # ---------------- History ----------------
+        ]
+
+        row = 0
+        col = 0
+
+        for text, command in buttons:
+
+            btn = ctk.CTkButton(
+                button_frame,
+                text=text,
+                width=180,
+                command=command
+            )
+
+            btn.grid(
+                row=row,
+                column=col,
+                padx=10,
+                pady=10
+            )
+
+            col += 1
+
+            if col == 3:
+                row += 1
+                col = 0
 
         history_title = ctk.CTkLabel(
             self.window,
             text="Calculation History",
             font=("Arial", 18, "bold")
         )
-        history_title.pack()
+
+        history_title.pack(pady=10)
 
         self.history = ctk.CTkTextbox(
             self.window,
-            width=360,
-            height=180
+            width=600,
+            height=220
         )
-        self.history.pack(pady=10)
 
-        self.history.insert("end", "Calculator Started...\n")
+        self.history.pack()
+
+        self.history.insert(
+            "end",
+            "Calculator Started...\n"
+        )
+
         self.history.configure(state="disabled")
 
     # =====================================================
+    # Get Numbers
+    # =====================================================
 
     def get_numbers(self):
-
         try:
             num1 = float(self.entry1.get())
             num2 = float(self.entry2.get())
@@ -137,14 +158,17 @@ class CalculatorGUI:
             return None
 
     # =====================================================
+    # Add History
+    # =====================================================
 
     def add_history(self, text):
-
         self.history.configure(state="normal")
         self.history.insert("end", text + "\n")
         self.history.see("end")
         self.history.configure(state="disabled")
 
+    # =====================================================
+    # Addition
     # =====================================================
 
     def addition(self):
@@ -152,7 +176,6 @@ class CalculatorGUI:
         numbers = self.get_numbers()
 
         if numbers:
-
             result = add(*numbers)
 
             self.result_label.configure(
@@ -164,13 +187,14 @@ class CalculatorGUI:
             )
 
     # =====================================================
+    # Subtraction
+    # =====================================================
 
     def subtraction(self):
 
         numbers = self.get_numbers()
 
         if numbers:
-
             result = subtract(*numbers)
 
             self.result_label.configure(
@@ -182,13 +206,14 @@ class CalculatorGUI:
             )
 
     # =====================================================
+    # Multiplication
+    # =====================================================
 
     def multiplication(self):
 
         numbers = self.get_numbers()
 
         if numbers:
-
             result = multiply(*numbers)
 
             self.result_label.configure(
@@ -200,15 +225,15 @@ class CalculatorGUI:
             )
 
     # =====================================================
+    # Division
+    # =====================================================
 
     def division(self):
 
         numbers = self.get_numbers()
 
         if numbers:
-
             try:
-
                 result = divide(*numbers)
 
                 self.result_label.configure(
@@ -220,8 +245,151 @@ class CalculatorGUI:
                 )
 
             except ZeroDivisionError as e:
-                messagebox.showerror("Error", str(e))
+                messagebox.showerror(
+                    "Division Error",
+                    str(e)
+                )
 
+    # =====================================================
+    # Modulus
+    # =====================================================
+
+    def modulus_operation(self):
+
+        numbers = self.get_numbers()
+
+        if numbers:
+            result = modulus(*numbers)
+
+            self.result_label.configure(
+                text=f"Result : {result}"
+            )
+
+            self.add_history(
+                f"{numbers[0]} % {numbers[1]} = {result}"
+            )
+
+    # =====================================================
+    # Power
+    # =====================================================
+
+    def power_operation(self):
+
+        numbers = self.get_numbers()
+
+        if numbers:
+            result = power(*numbers)
+
+            self.result_label.configure(
+                text=f"Result : {result}"
+            )
+
+            self.add_history(
+                f"{numbers[0]} ^ {numbers[1]} = {result}"
+            )
+
+    # =====================================================
+    # Square
+    # =====================================================
+
+    def square_operation(self):
+
+        try:
+            num = float(self.entry1.get())
+
+            result = square(num)
+
+            self.result_label.configure(
+                text=f"Result : {result}"
+            )
+
+            self.add_history(
+                f"{num}² = {result}"
+            )
+
+        except ValueError:
+            messagebox.showerror(
+                "Invalid Input",
+                "Please enter a valid number."
+            )
+
+    # =====================================================
+    # Cube
+    # =====================================================
+
+    def cube_operation(self):
+
+        try:
+            num = float(self.entry1.get())
+
+            result = cube(num)
+
+            self.result_label.configure(
+                text=f"Result : {result}"
+            )
+
+            self.add_history(
+                f"{num}³ = {result}"
+            )
+
+        except ValueError:
+            messagebox.showerror(
+                "Invalid Input",
+                "Please enter a valid number."
+            )
+
+    # =====================================================
+    # Square Root
+    # =====================================================
+
+    def square_root_operation(self):
+
+        try:
+            num = float(self.entry1.get())
+
+            result = square_root(num)
+
+            self.result_label.configure(
+                text=f"Result : {result}"
+            )
+
+            self.add_history(
+                f"√{num} = {result}"
+            )
+
+        except ValueError as e:
+            messagebox.showerror(
+                "Error",
+                str(e)
+            )
+
+    # =====================================================
+    # Factorial
+    # =====================================================
+
+    def factorial_operation(self):
+
+        try:
+            num = float(self.entry1.get())
+
+            result = factorial(num)
+
+            self.result_label.configure(
+                text=f"Result : {result}"
+            )
+
+            self.add_history(
+                f"{int(num)}! = {result}"
+            )
+
+        except ValueError as e:
+            messagebox.showerror(
+                "Error",
+                str(e)
+            )
+
+    # =====================================================
+    # Clear
     # =====================================================
 
     def clear(self):
@@ -229,14 +397,22 @@ class CalculatorGUI:
         self.entry1.delete(0, "end")
         self.entry2.delete(0, "end")
 
-        self.result_label.configure(text="Result : ")
+        self.result_label.configure(
+            text="Result : "
+        )
 
         self.history.configure(state="normal")
         self.history.delete("1.0", "end")
-        self.history.insert("end", "Calculator Cleared...\n")
+        self.history.insert(
+            "end",
+            "Calculator Cleared...\n"
+        )
         self.history.configure(state="disabled")
 
+    # =====================================================
+    # Run Application
     # =====================================================
 
     def run(self):
         self.window.mainloop()
+
